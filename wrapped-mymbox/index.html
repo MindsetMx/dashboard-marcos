@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M&amp;M Box Wrapped 2026</title>
+<meta name="claude:search" content="Wrapped anual estilo stories de una tienda en línea de mayoreo para marqueros: molduras por caja, cartulinas para marialuisa y máquinas. Venta del año, moldura y color estrella, mejor mes, estados y clientes que regresan. Tarjetas a pantalla completa en azul marino, amarillo y blanco, con cajas y molduras que flotan; se avanza tocando o deslizando.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#02314f;--deep:#011d30;--amber:#f6a800;--paper:#f7f7f7;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:#fff;font:16px/1.5 Lato,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,p{margin:0}
+h1,.pre,.num,.post,.top5,.persona,.care-t,.care b,.recap b,.months,.count,.nav button,.hint{font-family:Montserrat,system-ui,sans-serif}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;outline:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;display:grid;place-items:center;padding:calc(64px + env(safe-area-inset-top,0px)) max(6vw,22px) calc(92px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:1100px;position:relative;z-index:3}
+.pre{font-size:clamp(21px,2.6vw,30px);font-weight:700;line-height:1.2;max-width:24ch}
+.num{display:block;font-size:clamp(72px,15vw,190px);font-weight:900;line-height:.9;letter-spacing:-.045em;margin:.12em 0 .1em;font-variant-numeric:tabular-nums}
+.num.md{font-size:clamp(54px,10vw,128px)}
+.post{font-size:clamp(21px,2.6vw,30px);font-weight:700;line-height:1.2;max-width:28ch}
+.small{font-size:clamp(15px,1.4vw,17px);opacity:.8;margin-top:16px;max-width:54ch}
+.c-navy{background:var(--navy)}
+.c-deep{background:var(--deep)}
+.c-white{background:#fff;color:var(--navy)}
+.c-white .num{color:var(--navy)}
+.c-amber{background:var(--amber);color:var(--deep)}
+.c-paper{background:var(--paper);color:var(--navy)}
+.c-navy .num,.c-deep .num{color:var(--amber)}
+.c-paper .num{color:var(--navy)}
+
+.logo{display:block;width:clamp(170px,22vw,240px);margin-bottom:30px;background:#fff;border-radius:12px;padding:10px 16px;box-sizing:content-box}
+
+/* floating boxes and molding bars */
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx svg{position:absolute;opacity:.13;animation:drift var(--t,22s) ease-in-out infinite alternate;animation-play-state:paused;will-change:transform}
+.c-paper .fx svg,.c-amber .fx svg,.c-white .fx svg{opacity:.1}
+.card.on .fx svg{animation-play-state:running}
+@keyframes drift{0%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(var(--x,30px),var(--y,-40px)) rotate(calc(var(--r,0deg) + 6deg))}100%{transform:translate(calc(var(--x,30px) * -.6),calc(var(--y,-40px) * .5)) rotate(calc(var(--r,0deg) - 4deg))}}
+.hint{margin-top:30px;font-weight:700;opacity:.85}
+.hint i{display:inline-block;font-style:normal;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.04em;font-weight:900;max-width:13ch}
+h1 em{font-style:normal;color:var(--amber)}
+
+/* stacked boxes: one per 10 boxes sold */
+.boxes{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;max-width:620px}
+.boxes i{width:clamp(18px,2.4vw,28px);aspect-ratio:1;background:linear-gradient(90deg,var(--navy) 0 50%,var(--amber) 50%);border-radius:2px}
+
+.top5{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;max-width:640px}
+.top5 li{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;align-items:baseline;gap:12px;font-size:clamp(19px,2.5vw,29px);font-weight:700;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:8px}
+.c-paper .top5 li,.c-amber .top5 li,.c-white .top5 li{border-color:rgba(1,29,48,.16)}
+.top5 li b{font-size:1.15em;font-weight:900;color:var(--amber)}
+.c-amber .top5 li b,.c-paper .top5 li b,.c-white .top5 li b{color:inherit}
+.top5 li span:last-child{font-size:.66em;font-variant-numeric:tabular-nums;opacity:.8;text-align:right}
+.top5 small{display:block;font-size:.55em;font-weight:600;opacity:.72;margin-top:2px;font-family:Lato,sans-serif}
+.sw{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.4em;vertical-align:-.04em;border:1px solid rgba(128,128,128,.6)}
+
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:min(24vh,200px);margin-top:26px;max-width:760px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:6px;text-align:center;font-size:13px;font-weight:700}
+.months i{display:block;background:rgba(255,255,255,.3);transform-origin:bottom}
+.months .hi i{background:var(--amber)}
+.split{display:flex;height:clamp(54px,8vw,80px);margin-top:24px;max-width:760px;font-weight:800;font-family:Montserrat,sans-serif}
+.split div{display:flex;align-items:center;padding:0 16px;white-space:nowrap;overflow:hidden;transform-origin:left}
+.persona{display:inline-block;background:var(--amber);color:var(--deep);padding:.12em .4em;font-size:clamp(40px,7.4vw,96px);font-weight:900;line-height:1.05;letter-spacing:-.035em;margin:.25em 0;outline:3px solid var(--amber);outline-offset:6px}
+.care-t{font-size:clamp(36px,5vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.035em;max-width:17ch}
+.care{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px}
+.care li{border-top:3px solid var(--amber);padding-top:12px}
+.care b{display:block;font-size:clamp(18px,2vw,22px);line-height:1.2;margin-bottom:4px}
+.care span{opacity:.82;font-size:15px}
+.recap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:24px;max-width:1000px}
+.recap b{display:block;white-space:nowrap;font-size:clamp(26px,3.2vw,42px);font-weight:900;line-height:1;letter-spacing:-.035em;color:var(--amber)}
+.recap span{font-weight:600;opacity:.8}
+.src{font-size:13px;opacity:.62;margin-top:28px;max-width:92ch}
+@media(max-width:600px){
+  .recap{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}.recap b{font-size:26px}
+  .care{gap:12px}.care span{font-size:14px}
+  .months{gap:3px}.months div{font-size:11px}
+  .card.long{place-items:start center;overflow-y:auto}
+  .split div{padding:0 8px;font-size:14px}
+}
+@media (max-height:700px){.top5 li{padding-bottom:5px}.top5{gap:5px}}
+
+.bars{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:max(4vw,14px);right:max(4vw,14px);display:flex;gap:4px;z-index:10}
+.bars span{flex:1;height:3px;background:rgba(255,255,255,.3);overflow:hidden;cursor:pointer}
+.bars span i{display:block;height:100%;width:0;background:#fff}
+.bars span.done i{width:100%}
+body[data-light] .bars span{background:rgba(1,29,48,.18)}body[data-light] .bars span i{background:var(--deep)}
+.nav{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:max(4vw,14px);display:flex;gap:10px;z-index:10}
+.nav button{width:52px;height:52px;border:0;border-radius:8px;background:var(--amber);color:var(--deep);font-weight:800;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s}
+body[data-light] .nav button{background:var(--navy);color:#fff}
+.nav button:active{transform:scale(.92)}
+.nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.nav button:disabled{opacity:.3;cursor:default}
+.count{position:fixed;bottom:calc(30px + env(safe-area-inset-bottom,0px));left:max(4vw,14px);z-index:10;font-weight:700;font-size:14px;background:rgba(1,29,48,.75);color:#fff;padding:6px 12px;border-radius:6px}
+
+@media (prefers-reduced-motion:no-preference){
+.card .wrap>*{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.card.on .wrap>*{opacity:1;transform:none}
+.card.on .wrap>*:nth-child(2){transition-delay:.12s}.card.on .wrap>*:nth-child(3){transition-delay:.26s}.card.on .wrap>*:nth-child(4){transition-delay:.4s}.card.on .wrap>*:nth-child(n+5){transition-delay:.54s}
+.card .num{transform:translateY(40px) scale(.9)}
+.boxes i{opacity:0;transform:translateY(-40px);transition:opacity .4s var(--ease),transform .6s cubic-bezier(.3,1.5,.5,1)}
+.card.on .boxes i{opacity:1;transform:none}
+.top5 li{opacity:0;transform:translateX(-24px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.card.on .top5 li{opacity:1;transform:none}
+.card.on .top5 li:nth-child(1){transition-delay:.5s}.card.on .top5 li:nth-child(2){transition-delay:.62s}.card.on .top5 li:nth-child(3){transition-delay:.74s}.card.on .top5 li:nth-child(4){transition-delay:.86s}.card.on .top5 li:nth-child(5){transition-delay:.98s}
+.months i{transform:scaleY(0);transition:transform .9s var(--ease)}
+.card.on .months i{transform:none}
+.split div{transform:scaleX(0);transition:transform 1s var(--ease) .4s}
+.card.on .split div{transform:none}
+.persona{clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease) .25s}
+.card.on .persona{clip-path:inset(-12px)}
+.care li{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.card.on .care li{opacity:1;transform:none}
+.card.on .care li:nth-child(2){transition-delay:.15s}.card.on .care li:nth-child(3){transition-delay:.3s}.card.on .care li:nth-child(4){transition-delay:.45s}
+.logo .lid{transform-box:fill-box;transform-origin:bottom;transform:translateY(-14px);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1) .5s,opacity .4s .5s}
+.card.on .logo .lid{transform:none;opacity:1}
+.bars span.cur i{animation:fill var(--dur,10s) linear forwards}@keyframes fill{to{width:100%}}
+}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.fx{display:none}.hint i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 800 470">
+ <g class="lid"><polygon points="297,88 380,46 380,130" fill="#f6a800"/><polygon points="380,46 462,88 380,130" fill="#02314f"/></g>
+ <polygon points="252,96 372,156 372,304 252,244" fill="#02314f"/>
+ <polygon points="388,156 508,96 508,244 388,304" fill="#f6a800"/>
+ <path d="M288 168 372 205M288 207 372 244" stroke="#f6a800" stroke-width="5"/>
+ <path d="M472 168 388 205M472 207 388 244" stroke="#02314f" stroke-width="5"/>
+ <g font-family="Montserrat,Arial,sans-serif" font-weight="800">
+  <text x="52" y="452" font-size="150" fill="#f6a800" letter-spacing="-6">M</text>
+  <text x="166" y="462" font-size="80" fill="#02314f">&amp;</text>
+  <text x="222" y="452" font-size="150" fill="#f6a800" letter-spacing="-6">M</text>
+  <text x="372" y="452" font-size="150" font-weight="600" fill="#02314f" letter-spacing="-2">BOX</text>
+ </g>
+</symbol></defs></svg>
+
+<div class="bars" id="bars" aria-hidden="true"></div>
+
+<main class="deck" id="deck" tabindex="0" aria-label="M&amp;M Box Wrapped 2026. Usa las flechas para avanzar">
+
+<section class="card c-navy">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 800 470" role="img" aria-label="M&amp;M Box" ><use href="#mark"/></svg>
+    <h1>Así se vendió M&amp;M Box en <em>2026</em>.</h1>
+    <p class="small">Del 1 de enero al 14 de diciembre, en mymbox.mx</p>
+    <p class="hint">Toca o desliza para empezar <i>→</i></p>
+  </div>
+</section>
+
+<section class="card c-amber">
+  <div class="wrap">
+    <p class="pre">Este año vendiste</p>
+    <span class="num">$<span data-n="1195938">1,195,938</span></span>
+    <p class="post">en <span data-n="206">206</span> pedidos pagados.</p>
+    <p class="small">75 clientes de 26 estados le compraron a M&amp;M Box en línea.</p>
+  </div>
+</section>
+
+<section class="card c-deep">
+  <div class="wrap">
+    <p class="pre">Cada pedido promedió</p>
+    <span class="num">$<span data-n="5806">5,806</span></span>
+    <p class="post">Aquí se compra en serio, por caja.</p>
+    <p class="small">El pedido más grande del año fue de $61,113: una guillotina, el 13 de abril.</p>
+  </div>
+</section>
+
+<section class="card c-navy">
+  <div class="wrap">
+    <p class="pre">Casi 3 de cada 4 pesos fueron</p>
+    <span class="num md">Molduras</span>
+    <p class="post">$830,044 en 152 pedidos.</p>
+    <ol class="top5">
+      <li><b>1</b><span>Molduras</span><span>$830,044</span></li>
+      <li><b>2</b><span>Cartulinas para marialuisa</span><span>$168,658</span></li>
+      <li><b>3</b><span>Máquinas de corte y ensamble</span><span>$95,786</span></li>
+      <li><b>4</b><span>Vidrios UV</span><span>$28,720</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="card c-white">
+  <div class="wrap">
+    <p class="pre">Salieron de la bodega</p>
+    <span class="num" data-n="294">294</span>
+    <p class="post">cajas de moldura: más de 17 kilómetros.</p>
+    <div class="boxes" id="boxes" aria-label="Una caja por cada 10 vendidas"></div>
+    <p class="small">17,018 metros de 136 claves distintas, de 24 colecciones. Cada cuadrito son 10 cajas.</p>
+  </div>
+</section>
+
+<section class="card c-paper">
+  <div class="wrap">
+    <p class="pre">La moldura del año:</p>
+    <span class="num md">ABC-10</span>
+    <p class="post">Abc · negra · plana. Ganó en todo.</p>
+    <ol class="top5">
+      <li><b>·</b><span>Venta</span><span>$53,698</span></li>
+      <li><b>·</b><span>Cajas</span><span>19</span></li>
+      <li><b>·</b><span>Metros</span><span>1,300 m</span></li>
+      <li><b>·</b><span>Pedidos distintos</span><span>14</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="card c-deep">
+  <div class="wrap">
+    <p class="pre">Las molduras favoritas:</p>
+    <ol class="top5">
+      <li><b>1</b><span>ABC-10 <small>Abc · negro · plana</small></span><span>$53,698</span></li>
+      <li><b>2</b><span>ABC-05 <small>Abc · negro · relieves</small></span><span>$24,850</span></li>
+      <li><b>3</b><span>ALE-09 <small>Gallery · negro · caja veneciana</small></span><span>$21,392</span></li>
+      <li><b>4</b><span>TRA-61 <small>Tradicional · caoba · relieves</small></span><span>$20,968</span></li>
+      <li><b>5</b><span>TRA-32 <small>Tradicional · caoba · grabada</small></span><span>$18,267</span></li>
+    </ol>
+    <p class="small">La ALE-09 salió en 9 pedidos distintos: es de las que más se repiten.</p>
+  </div>
+</section>
+
+<section class="card c-navy">
+  <div class="wrap">
+    <p class="pre">Las colecciones que más vendieron, casi empatadas:</p>
+    <span class="num md">Abc y Tradicional</span>
+    <p class="post">21% cada una. Juntas, 4 de cada 10 pesos en molduras.</p>
+    <div class="split" aria-label="Abc 21.4%, Tradicional 21.1%, Gallery 14.4%, otras 43.1%">
+      <div style="flex:21.4;background:var(--amber);color:var(--deep)">Abc</div>
+      <div style="flex:21.1;background:#ffbe2e;color:var(--deep);transition-delay:.55s">Tradicional</div>
+      <div style="flex:14.4;background:#fff;color:var(--navy);transition-delay:.7s">Gallery</div>
+      <div style="flex:43.1;background:rgba(255,255,255,.16);transition-delay:.85s">otras 21</div>
+    </div>
+  </div>
+</section>
+
+<section class="card c-paper">
+  <div class="wrap">
+    <p class="pre">El color del año:</p>
+    <span class="num">Negro</span>
+    <p class="post"><span data-n="6618">6,618</span> metros de moldura negra, que dejaron $296,951.</p>
+    <ol class="top5">
+      <li><b>1</b><span><i class="sw" style="background:#1d1d1d"></i>Negro</span><span>35%</span></li>
+      <li><b>2</b><span><i class="sw" style="background:#c9a23f"></i>Oro</span><span>15%</span></li>
+      <li><b>3</b><span><i class="sw" style="background:#4a2c1d"></i>Chocolate</span><span>14%</span></li>
+      <li><b>4</b><span><i class="sw" style="background:#7a5230"></i>Nogal</span><span>10%</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="card c-deep">
+  <div class="wrap">
+    <p class="pre">Y para la marialuisa, se fueron</p>
+    <span class="num" data-n="1350">1,350</span>
+    <p class="post">cartulinas. Casi la mitad, blancas.</p>
+    <p class="small">La consentida fue la B222 (Básico, blanca): 441 piezas en 21 pedidos. La línea Básico se llevó más de la mitad de la venta de cartulinas.</p>
+  </div>
+</section>
+
+<section class="card c-white">
+  <div class="wrap">
+    <p class="pre">Con solo 2 pedidos, las máquinas sumaron</p>
+    <span class="num">$<span data-n="95786">95,786</span></span>
+    <p class="post">Una guillotina y una ensambladora.</p>
+    <p class="small">Guillotina mecánica VN-5115 ($61,113) y ensambladora Alfamacchine U200 ($34,673). Cuando un taller crece, viene por su equipo.</p>
+  </div>
+</section>
+
+<section class="card c-navy">
+  <div class="wrap">
+    <p class="pre">Tu mes con más ventas:</p>
+    <span class="num md">abril</span>
+    <p class="post">$221,796. Y junio trajo más pedidos que nadie: 25.</p>
+    <div class="months" id="months" aria-label="Venta por mes"></div>
+    <p class="small">Aun sin la guillotina, abril seguiría arriba con $160,683.</p>
+  </div>
+</section>
+
+<section class="card c-amber">
+  <div class="wrap">
+    <p class="pre">El día que más se vende:</p>
+    <span class="num md">lunes</span>
+    <p class="post">Una cuarta parte de la venta del año.</p>
+    <p class="small">La semana arranca surtiéndose. El martes es el día con más pedidos (45).</p>
+  </div>
+</section>
+
+<section class="card c-deep">
+  <div class="wrap">
+    <p class="pre">El estado que más compró:</p>
+    <span class="num md">Chihuahua</span>
+    <p class="post">$184,563 en 41 pedidos.</p>
+    <ol class="top5">
+      <li><b>2</b><span>Guanajuato</span><span>$108,160</span></li>
+      <li><b>3</b><span>Veracruz</span><span>$96,509</span></li>
+      <li><b>4</b><span>Michoacán</span><span>$84,960</span></li>
+      <li><b>5</b><span>Zacatecas</span><span>$84,719</span></li>
+    </ol>
+    <p class="small">M&amp;M Box llegó a 26 estados, de Baja California a Quintana Roo.</p>
+  </div>
+</section>
+
+<section class="card c-navy">
+  <div class="wrap">
+    <p class="pre">Los clientes que regresaron hicieron</p>
+    <span class="num">76%</span>
+    <p class="post">de la venta: 31 clientes, $912,549.</p>
+    <p class="small">Todos los que volvieron a comprar pasaron de $5,000 en el año. Y uno de Chihuahua compró en 11 de los 12 meses.</p>
+  </div>
+</section>
+
+<section class="card c-paper">
+  <div class="wrap">
+    <p class="pre">Tu personalidad 2026:</p>
+    <p class="persona">El almacén del marquero</p>
+    <p class="small" style="max-width:56ch">Talleres de todo el país te compran la moldura por caja, las cartulinas para sus marialuisas y, cuando crecen, hasta la máquina. Y los que te conocen, regresan.</p>
+  </div>
+</section>
+
+<section class="card c-deep long" data-hold>
+  <div class="wrap">
+    <p class="care-t">Para 2027, lo que vale la pena cuidar</p>
+    <ul class="care">
+      <li><b>Consentir a los que regresan</b><span>31 clientes hicieron 3 de cada 4 pesos. Que su siguiente compra sea más fácil: volver a pedir lo de siempre en un clic.</span></li>
+      <li><b>Que el taller nuevo regrese</b><span>44 clientes compraron una sola vez. El segundo pedido es el que convierte a un cliente en cliente fijo.</span></li>
+      <li><b>La Ciudad de México, por crecer</b><span>Solo 4 pedidos en todo el año. Hay muchos talleres cerca que todavía no conocen la tienda.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="card c-navy long" data-hold>
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 800 470" role="img" aria-label="M&amp;M Box" style="margin-bottom:18px;width:130px"><use href="#mark"/></svg>
+    <p class="pre">Tu 2026, en una caja</p>
+    <div class="recap">
+      <div><b>$1,195,938</b><span>vendidos</span></div>
+      <div><b>206</b><span>pedidos</span></div>
+      <div><b>294</b><span>cajas de moldura</span></div>
+      <div><b>17 km</b><span>de moldura</span></div>
+      <div><b>ABC-10</b><span>moldura del año</span></div>
+      <div><b>Negro</b><span>el color del año</span></div>
+      <div><b>Abril</b><span>el mejor mes</span></div>
+      <div><b>76%</b><span>de la venta, de clientes que regresan</span></div>
+    </div>
+    <p class="src">Pedidos de mymbox.mx del 1 de enero al 14 de diciembre de 2026 con pago confirmado ("compra exitosa"); no cuentan 48 pedidos sin pago. Montos en pesos con IVA; la venta total incluye envío. Las molduras se venden por caja; las cartulinas, por pieza. Los montos por moldura y color son a precio de lista; las molduras suman $830,044 ya con el descuento por volumen. Los clientes se identifican por correo; no se muestran nombres.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="count" id="count">1 / 18</div>
+<div class="nav">
+  <button id="prev" aria-label="Anterior">←</button>
+  <button id="next" aria-label="Siguiente">→</button>
+</div>
+
+<script>
+{
+const deck=document.getElementById('deck');
+const cards=[...deck.querySelectorAll('.card')];
+const bars=document.getElementById('bars');
+const count=document.getElementById('count');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR=10000;
+let cur=-1,timer;
+
+/* floating isometric boxes and molding bars */
+const box=w=>`<svg viewBox="0 0 60 60" width="${w}" height="${w}"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M30 4 56 16 30 28 4 16Z"/><path d="M4 16v28l26 12V28M56 16v28L30 56"/></g></svg>`;
+const bar=w=>`<svg viewBox="0 0 200 30" width="${w}" height="${w*.15}"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 8h196l-8 14H10Z"/><path d="M10 22v6h180v-6"/></g></svg>`;
+const layouts=[
+  [[box,150,'-3%','8%',-8,40,-50,24],[bar,240,'66%','8%',-18,-30,40,19],[box,200,'70%','62%',6,-40,-30,27],[bar,180,'6%','78%',12,50,-20,17]],
+  [[bar,260,'60%','4%',14,-40,30,21],[box,180,'-5%','58%',-6,40,-40,26],[box,90,'48%','82%',8,-20,-50,18]],
+  [[box,220,'72%','-4%',-10,-30,50,25],[bar,200,'4%','14%',-12,40,30,20],[box,110,'58%','72%',-4,-50,-20,23],[bar,150,'22%','86%',18,30,-40,16]]
+];
+const s=Math.min(1,innerWidth/900)*.55+.45;
+cards.forEach((c,i)=>{
+  const fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');
+  fx.innerHTML=layouts[i%3].map(([f,w,l,t,r,x,y,d])=>f(Math.round(w*s)).replace('<svg ',`<svg style="left:${l};top:${t};--r:${r}deg;--x:${x}px;--y:${y}px;--t:${d}s" `)).join('');
+  c.prepend(fx);
+});
+
+/* one square per 10 boxes sold (294 → 29 + a partial) */
+document.getElementById('boxes').innerHTML=Array.from({length:30},(_,i)=>`<i style="transition-delay:${.4+i*.035}s${i===29?';opacity:.45':''}"></i>`).join('');
+
+bars.innerHTML=cards.map(()=>'<span><i></i></span>').join('');
+const segs=[...bars.children];
+document.documentElement.style.setProperty('--dur',DUR/1000+'s');
+
+const months=[['E',81.9],['F',67.1],['M',49.6],['A',221.8],['M',79.7],['J',142.9],['J',96.2],['A',112.3],['S',108.4],['O',70.7],['N',115.6],['D*',49.7]];
+const mx=Math.max(...months.map(m=>m[1]));
+document.getElementById('months').innerHTML=months.map(([l,v],i)=>`<div class="${i===3?'hi':''}"><i style="height:${v/mx*100}%;transition-delay:${.35+i*.06}s"></i>${l}</div>`).join('');
+
+const fmt=v=>Math.round(v).toLocaleString('es-MX');
+function countUp(card){
+  if(still)return;
+  card.querySelectorAll('[data-n]').forEach(el=>{
+    const end=+el.dataset.n,t0=performance.now()+250,dur=1400;
+    const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-(1-k)**3;el.textContent=fmt(end*e);if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+function show(i){
+  if(i===cur)return;
+  cur=i;
+  cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  segs.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.remove('cur')});
+  void segs[i].offsetWidth;if(!cards[i].hasAttribute('data-hold'))segs[i].classList.add('cur');
+  document.body.toggleAttribute('data-light',/c-(paper|amber|white)/.test(cards[i].className));
+  count.textContent=`${i+1} / ${cards.length}`;
+  prev.disabled=i===0;next.disabled=i===cards.length-1;
+  countUp(cards[i]);
+  clearTimeout(timer);
+  if(!still&&i<cards.length-1&&!cards[i].hasAttribute('data-hold'))timer=setTimeout(()=>go(i+1),DUR);
+}
+function go(i){
+  i=Math.max(0,Math.min(cards.length-1,i));
+  cards[i].scrollIntoView({behavior:still?'auto':'smooth',inline:'start',block:'nearest'});
+  show(i);
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)show(cards.indexOf(e.target))})},{root:deck,threshold:[.6]});
+cards.forEach(c=>io.observe(c));
+prev.addEventListener('click',e=>{e.stopPropagation();go(cur-1)});
+next.addEventListener('click',e=>{e.stopPropagation();go(cur+1)});
+segs.forEach((s,j)=>s.addEventListener('click',()=>go(j)));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let sx=0,sy=0,moved=false;
+deck.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false;clearTimeout(timer);segs[cur]?.classList.remove('cur')});
+deck.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)moved=true});
+deck.addEventListener('click',e=>{if(moved||e.target.closest('button,a'))return;const x=e.clientX/innerWidth;go(x<.3?cur-1:cur+1)});
+{const h=parseInt(location.hash.slice(1))-1;if(h>0&&h<cards.length){deck.style.scrollBehavior='auto';cards[h].scrollIntoView({inline:'start',block:'nearest'});show(h)}else show(0)}
+}
+</script>
+</body>
+</html>
